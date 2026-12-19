@@ -487,7 +487,7 @@ CPPCHECK() {
   f="$f $(find "$TOP/vzic" -name "*.c")"
   mkdir -p build-cppcheck-c
   # shellcheck disable=SC2086
-  cppcheck --quiet \
+  cppcheck --quiet -j4 \
     --cppcheck-build-dir=build-cppcheck-c \
     --language=c \
     --std=c99 \
@@ -495,7 +495,7 @@ CPPCHECK() {
     --enable=warning,performance,portability,style \
     --check-level=normal \
     --suppress-xml=cppcheck-suppressions.xml \
-    --template='{file}:{line},{severity},{id},{message}' \
+    --template='{file}:{line}:{column}: {severity}: {message} [{id}]' \
     -D ICAL_PACKAGE="\"x\"" \
     -D ICAL_VERSION="\"y\"" \
     -D HAVE_CONFIG_H=1 \
@@ -514,7 +514,7 @@ CPPCHECK() {
   f=$(find "$TOP/src" -name "*.cpp")
   mkdir -p build-cppcheck-cpp
   # shellcheck disable=SC2086
-  cppcheck --quiet \
+  cppcheck --quiet -j4 \
     --cppcheck-build-dir=build-cppcheck-cpp \
     --language=c++ \
     --std=c++11 \
@@ -522,7 +522,7 @@ CPPCHECK() {
     --enable=warning,performance,portability,style \
     --check-level=exhaustive \
     --suppress-xml=cppcheck-suppressions.xml \
-    --template='{file}:{line},{severity},{id},{message}' \
+    --template='{file}:{line}:{column}: {severity}: {message} [{id}]' \
     -D ICAL_PACKAGE="\"x\"" \
     -D ICAL_VERSION="\"y\"" \
     -D HAVE_CONFIG_H=1 \
